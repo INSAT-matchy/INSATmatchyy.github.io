@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>INSAT-MATCHY</title>
+    <style type="text/css">
+        body {
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: #2c3e50;
+            padding: 20px 15px;
+        }
+
+        .navdiv {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo a {
+            font-size: 30px;
+            font-weight: 600;
+            color: white;
+        }
+
+        ul {
+            margin: 10px 0 0 20px;
+            padding: 0;
+        }
+
+        li {
+            list-style: disc;
+            margin-bottom: 10px;
+        }
+
+        li a {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        nav ul li {
+            list-style: none;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        nav ul li a {
+            color: white;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        form {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #1a242f;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo"><a href="#home">INSAT-matchy</a></div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#join">Join</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h1>Home</h1>
+        <p>Welcome to INSAT-Matchy! To join you must fulfill these requirements:</p>
+        <ul>
+            <li>INSAT student</li>
+            <li>Valid university email</li>
+            <li>State who you're interested in</li>
+        </ul>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h1>About Me</h1>
+        <ul>
+            <li>
+                So who is Gossip? Ena MPI promotion 2025, njeht hamd 2 ème, w jmea eli koulou mich m fac. Get your head out of your ass.
+            </li>
+            <li>
+                Kifh jetni fekret Gossipin? It’s a long story, and I don’t want to seem dramatic. Bref, I hit rock bottom fi 3ame MPI. I lost interest in everything — because of someone... Then one day, kolt njareb na3mel page to help me get through it. And that’s how Gossipin was made.
+            </li>
+        </ul>
+    </section>
+
+    <!-- Join Section (Contact Form style) -->
+    <section id="join">
+        <h1>Join INSAT-Matchy</h1>
+        <form id="joinForm">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="something@insat.ucar.tn" required>
+
+            <label for="choice">Who are you interested in?</label>
+            <select name="choice" id="choice" required>
+                <option value="">-- Select an option --</option>
+                <option value="Boys">Boys</option>
+                <option value="Girls">Girls</option>
+                <option value="Others">Others</option>
+            </select>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <!-- EmailJS Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        // Initialize EmailJS
+        (function() {
+            emailjs.init({
+                publicKey: "koV-g7YeZwDXM0CVW"
+            });
+        })();
+
+        // Handle form submission
+        document.getElementById('joinForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const form = this;
+            const name = form.name.value;
+            const email = form.email.value;
+            const choice = form.choice.value;
+            const message = form.message.value;
+            const time = new Date().toLocaleString();
+
+            emailjs.send("service_hqqxldg", "template_yh8rgoa", {
+                name: name,
+                email: email,
+                choice: choice,
+                message: message,
+                time: time
+            })
+            .then(function() {
+                alert("✅ Message sent successfully!");
+                form.reset();
+            }, function(error) {
+                console.error("FAILED...", error);
+                alert("❌ Failed to send message. Try again.");
+            });
+        });
+    </script>
+
+</body>
+</html>
